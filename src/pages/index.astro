@@ -1,0 +1,175 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import Hero from '~/components/widgets/Hero.astro';
+import Features from '~/components/widgets/Features.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+
+const metadata = {
+  title: 'A4Uコンサルティング株式会社',
+  ignoreTitleTemplate: true,
+};
+
+const modules = ['FI', 'CO', 'SD', 'MM', 'PP', 'QM', 'PM', 'PS', 'HCM', 'BASIS', 'ABAP', 'BW・SAC'];
+const works = [
+  'S/4HANA 導入プロジェクトにおける業務設計・移行検証支援',
+  'ECC → S/4HANA アップグレードにおける仕様変更対応',
+  '保守運用におけるインシデント対応・改修支援',
+];
+const company: Array<[string, string]> = [
+  ['社名', 'A4Uコンサルティング株式会社（設立準備中）'],
+  ['所在地', '東京都小金井市'],
+  ['事業内容', 'SAPコンサルティング（導入・アップグレード・保守運用支援）'],
+  ['連絡先', 'xiaomu4u@muse.ai'],
+];
+---
+
+<Layout metadata={metadata}>
+  <!-- Hero -->
+  <Hero
+    tagline='<span style="color:#5fc4b1">SAP CONSULTING × DIGITAL INTELLIGENCE</span>'
+    actions={[
+      {
+        variant: 'primary',
+        text: 'お問い合わせ',
+        href: 'mailto:xiaomu4u@muse.ai',
+        style: 'background:#2E9E8B;border-color:#2E9E8B;color:#fff',
+      },
+      { text: 'サービスを見る', href: '#services', style: 'color:#fff;border-color:rgba(255,255,255,.55)' },
+    ]}
+  >
+    <Fragment slot="title">
+      <span class="text-white">テクノロジーで加速し、<br />プロの知見で成果をつなぐ</span>
+    </Fragment>
+    <Fragment slot="subtitle">
+      <span class="text-slate-200">SAP S/4HANA の導入・アップグレード・保守運用を支援する<br class="hidden md:inline" />コンサルティング会社です。</span>
+    </Fragment>
+    <Fragment slot="bg">
+      <div class="absolute inset-0" style="background:linear-gradient(135deg,#0F2B46 0%,#14618F 100%)"></div>
+    </Fragment>
+  </Hero>
+
+  <!-- サービス -->
+  <Features
+    id="services"
+    tagline="Services"
+    title="サービス"
+    columns={2}
+    items={[
+      {
+        title: 'S/4HANA 導入支援',
+        description: '要件定義・業務設計・移行検証',
+        icon: 'tabler:rocket',
+      },
+      {
+        title: 'ECC → S/4HANA アップグレード支援',
+        description: '仕様変更・影響調査・テスト支援',
+        icon: 'tabler:arrow-up-circle',
+      },
+      {
+        title: '保守・運用支援',
+        description: 'インシデント対応・改修・月次/年次決算支援',
+        icon: 'tabler:tool',
+      },
+      {
+        title: '移行・データ検証支援',
+        description: '移行結果の検証・残高照合',
+        icon: 'tabler:database-search',
+      },
+    ]}
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-white"></div>
+    </Fragment>
+  </Features>
+
+  <!-- 対応領域 -->
+  <section id="areas" class="relative not-prose scroll-mt-[72px]">
+    <div class="relative mx-auto max-w-5xl px-4 md:px-6 py-12 md:py-16 lg:py-20 intersect-once intersect-quarter intersect-no-queue motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade">
+      <div class="mb-8 md:mb-12 text-center">
+        <p class="text-base text-secondary font-bold tracking-wide uppercase">Areas</p>
+        <h2 class="font-bold leading-tighter tracking-tighter font-heading text-heading text-3xl md:text-4xl">対応領域</h2>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4">
+        {
+          modules.map((m) => (
+            <div class="rounded-lg border border-slate-200 bg-white px-4 py-5 text-center font-bold text-primary shadow-sm">
+              {m}
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 実績 -->
+  <section id="works" class="relative not-prose scroll-mt-[72px] bg-white">
+    <div class="relative mx-auto max-w-5xl px-4 md:px-6 py-12 md:py-16 lg:py-20 intersect-once intersect-quarter intersect-no-queue motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade">
+      <div class="mb-8 md:mb-12 text-center">
+        <p class="text-base text-secondary font-bold tracking-wide uppercase">Works</p>
+        <h2 class="font-bold leading-tighter tracking-tighter font-heading text-heading text-3xl md:text-4xl">実績</h2>
+      </div>
+      <ul class="mx-auto max-w-3xl divide-y divide-slate-200 border-y border-slate-200">
+        {
+          works.map((w) => (
+            <li class="flex items-start gap-3 py-5">
+              <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+              <span class="text-lg text-default">{w}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- 会社概要 -->
+  <section id="company" class="relative not-prose scroll-mt-[72px]">
+    <div class="relative mx-auto max-w-5xl px-4 md:px-6 py-12 md:py-16 lg:py-20 intersect-once intersect-quarter intersect-no-queue motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade">
+      <div class="mb-8 md:mb-12 text-center">
+        <p class="text-base text-secondary font-bold tracking-wide uppercase">Company</p>
+        <h2 class="font-bold leading-tighter tracking-tighter font-heading text-heading text-3xl md:text-4xl">会社概要</h2>
+      </div>
+      <div class="mx-auto max-w-3xl overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm">
+        <table class="w-full text-left">
+          <tbody class="divide-y divide-slate-200">
+            {
+              company.map(([k, v]) => (
+                <tr>
+                  <th class="w-32 md:w-40 bg-[#F4F7FA] px-4 md:px-6 py-4 font-bold text-primary align-top">{k}</th>
+                  <td class="px-4 md:px-6 py-4 text-default">
+                    {k === '連絡先' ? (
+                      <a class="text-secondary underline" href="mailto:xiaomu4u@muse.ai">
+                        {v}
+                      </a>
+                    ) : (
+                      v
+                    )}
+                  </td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- お問い合わせ -->
+  <CallToAction
+    id="contact"
+    layout="banner"
+    title="お問い合わせ"
+    subtitle="SAP S/4HANA の導入・アップグレード・保守運用に関するご相談は、メールにてご連絡ください。"
+    actions={[
+      {
+        variant: 'primary',
+        text: 'xiaomu4u@muse.ai へメールする',
+        href: 'mailto:xiaomu4u@muse.ai',
+        icon: 'tabler:mail',
+      },
+    ]}
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-white"></div>
+    </Fragment>
+  </CallToAction>
+</Layout>
