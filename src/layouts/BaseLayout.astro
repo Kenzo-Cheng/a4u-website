@@ -1,0 +1,111 @@
+---
+import MenuDialog from "@/components/chrome/MenuDialog.astro";
+import SiteFooter from "@/components/chrome/SiteFooter.astro";
+import SiteHeader from "@/components/chrome/SiteHeader.astro";
+import { siteConfig } from "@/config/site";
+import { withBase } from "@/lib/links";
+import { websiteSchema } from "@/lib/schema";
+import epilogueFont from "@/assets/fonts/epilogue/epilogue-latin.woff2?url";
+import monaSansFont from "@/assets/fonts/mona-sans/mona-sans-latin.woff2?url";
+import "@/styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+  imageAlt?: string;
+  noindex?: boolean;
+  /** The header colour before the motion script reads what sits under it. */
+  headerTone?: "light" | "dark";
+  /** The header's colour before the motion script reads what sits under it. */
+  headerSurface?: string;
+}
+
+const {
+  title = siteConfig.title,
+  description = siteConfig.description,
+  imageAlt,
+  noindex = false,
+  headerTone = "light",
+  headerSurface,
+} = Astro.props;
+
+const absoluteImage = new URL(withBase(`/${siteConfig.socialImage}`), siteConfig.siteUrl).toString();
+const canonical = new URL(Astro.url.pathname, siteConfig.siteUrl).toString();
+const pageTitle = title === siteConfig.title ? title : `${title} | ${siteConfig.name}`;
+const schema = websiteSchema();
+---
+
+<!doctype html>
+<html lang={siteConfig.language}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preload" href={epilogueFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={monaSansFont} as="font" type="font/woff2" crossorigin />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0F2B46" />
+    <link rel="icon" type="image/svg+xml" href={withBase("/favicon.svg")} />
+    <link rel="icon" href={withBase("/favicon.ico")} sizes="any" />
+    <link rel="apple-touch-icon" href={withBase("/apple-touch-icon.png")} />
+    <link rel="canonical" href={canonical} />
+    <link rel="sitemap" href={withBase("/sitemap-index.xml")} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta property="og:locale" content={siteConfig.locale} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteConfig.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={absoluteImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt ?? `${siteConfig.name}: ${siteConfig.tagline}`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={absoluteImage} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+    <script is:inline>
+      (() => {
+        const timelines = typeof CSS !== "undefined" && CSS.supports?.("animation-timeline: view()");
+        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (timelines || reduce || !("IntersectionObserver" in window)) return;
+        document.documentElement.classList.add("can-reveal");
+        window.addEventListener("DOMContentLoaded", () => {
+          const observer = new IntersectionObserver(
+            (entries) =>
+              entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+              }),
+            { rootMargin: "0px 0px -5% 0px" },
+          );
+          document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
+        });
+      })();
+    </script>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#content">本文へスキップ</a>
+    <SiteHeader tone={headerTone} surface={headerSurface} />
+    <main id="content" class="page">
+      <slot />
+    </main>
+    <SiteFooter />
+    <MenuDialog />
+    <script>
+      import "@/scripts/motion";
+    </script>
+  </body>
+</html>
+
+<style>
+  .page {
+    position: relative;
+    z-index: 1;
+    overflow: clip;
+    background: var(--paper);
+  }
+</style>

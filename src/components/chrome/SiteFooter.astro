@@ -1,0 +1,87 @@
+---
+import { Image } from "astro:assets";
+import Icon from "@/components/ui/Icon.astro";
+import Roll from "@/components/ui/Roll.astro";
+import { footerNavigation, siteConfig } from "@/config/site";
+import { withBase } from "@/lib/links";
+import logoFullLight from "@/assets/images/logo-full-light.png";
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer on-ink">
+  <div class="shell pt-[clamp(4rem,3rem+5vw,7rem)]">
+    <div class="grid gap-12 sm:grid-cols-2 lg:grid-cols-12">
+      <div class="lg:col-span-6">
+        <Image
+          src={logoFullLight}
+          alt={siteConfig.name}
+          width={720}
+          class="footer-logo"
+        />
+        <p class="mt-6 max-w-md text-mute">{siteConfig.summary}</p>
+        <a href={`mailto:${siteConfig.email}`} class="mt-6 inline-block link-under">{siteConfig.email}</a>
+      </div>
+      {
+        footerNavigation.map((column) => (
+          <nav aria-label={column.title} class="lg:col-span-3">
+            <p class="meta">{column.title}</p>
+            <ul class="mt-4 grid gap-2">
+              {column.links.map((link) => (
+                <li>
+                  <a href={withBase(link.href)} class="footer-link">
+                    <Roll text={link.label} />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))
+      }
+      <div class="lg:col-span-3">
+        <p class="meta">所在地</p>
+        <address class="mt-4 not-italic text-ink-2">{siteConfig.address}</address>
+      </div>
+    </div>
+  </div>
+
+  <div class="shell mt-14 flex flex-wrap items-center justify-between gap-x-8 gap-y-3 border-t border-line py-6 text-sm text-mute">
+    <p>© {year} {siteConfig.legalName}</p>
+    <p class="footer-tagline" aria-hidden="true">{siteConfig.tagline}</p>
+    <a href="#top" class="inline-flex items-center gap-1.5 text-ink">
+      <Roll text="トップへ戻る" />
+      <Icon name="arrow-up" class="size-3.5" />
+    </a>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    position: relative;
+    overflow: hidden;
+  }
+  :global(.page:has(> :is(.on-ink):last-child)) + .site-footer {
+    border-top: 1px solid var(--line);
+  }
+  .footer-logo {
+    width: min(26rem, 100%);
+    height: auto;
+  }
+  .footer-link {
+    color: var(--ink-2);
+    transition: color 0.3s;
+  }
+  .footer-link:hover {
+    color: var(--ink);
+  }
+  .footer-tagline {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+  }
+  @media (max-width: 48rem) {
+    .footer-tagline {
+      display: none;
+    }
+  }
+</style>

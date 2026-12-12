@@ -1,0 +1,76 @@
+---
+import { Image } from "astro:assets";
+import { siteConfig } from "@/config/site";
+import logoSymbol from "@/assets/images/logo-symbol.png";
+import logoSymbolLight from "@/assets/images/logo-symbol-light.png";
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<span class:list={["logo", className]}>
+  <Image src={logoSymbol} alt="" width={192} class="logo-mark logo-mark-dark" loading="eager" />
+  <Image src={logoSymbolLight} alt="" width={192} class="logo-mark logo-mark-light" loading="eager" />
+  <span class="logo-text">
+    <span class="logo-word">{siteConfig.name}</span>
+    <span class="logo-sub">{siteConfig.tagline}</span>
+  </span>
+</span>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    white-space: nowrap;
+    line-height: 1;
+  }
+
+  .logo-mark {
+    height: clamp(1.7rem, 4.5vw, 2.1rem);
+    width: auto;
+  }
+
+  /* The navy mark reads on light surfaces, the light mark on dark ones.
+     The header flips `data-tone`; the menu dialog and footer sit in `.on-ink`. */
+  .logo-mark-light {
+    display: none;
+  }
+  :global([data-tone="dark"]) .logo-mark-dark,
+  :global(.on-ink) .logo-mark-dark {
+    display: none;
+  }
+  :global([data-tone="dark"]) .logo-mark-light,
+  :global(.on-ink) .logo-mark-light {
+    display: block;
+  }
+
+  .logo-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.28rem;
+  }
+
+  .logo-word {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(0.95rem, 2.6vw, 1.12rem);
+    letter-spacing: 0.01em;
+  }
+
+  .logo-sub {
+    font-family: var(--font-mono);
+    font-size: 0.56rem;
+    letter-spacing: 0.16em;
+    opacity: 0.62;
+  }
+
+  @media (max-width: 30rem) {
+    .logo-sub {
+      display: none;
+    }
+  }
+</style>

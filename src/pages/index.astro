@@ -1,119 +1,159 @@
 ---
-import Layout from '~/layouts/PageLayout.astro';
-import Hero from '~/components/widgets/Hero.astro';
-import Features from '~/components/widgets/Features.astro';
-import CallToAction from '~/components/widgets/CallToAction.astro';
+import Button from "@/components/ui/Button.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { withBase } from "@/lib/links";
 
-const metadata = {
-  title: 'A4Uコンサルティング株式会社',
-  ignoreTitleTemplate: true,
-};
+const services = [
+  {
+    title: "S/4HANA 導入支援",
+    summary: "要件定義・業務設計・移行検証",
+    items: ["要件定義", "業務設計", "移行検証"],
+  },
+  {
+    title: "ECC → S/4HANA アップグレード支援",
+    summary: "仕様変更・影響調査・テスト支援",
+    items: ["仕様変更", "影響調査", "テスト支援"],
+  },
+  {
+    title: "保守・運用支援",
+    summary: "インシデント対応・改修・月次/年次決算支援",
+    items: ["インシデント対応", "改修", "月次/年次決算支援"],
+  },
+  {
+    title: "移行・データ検証支援",
+    summary: "移行結果の検証・残高照合",
+    items: ["移行結果の検証", "残高照合"],
+  },
+];
 
-const modules = ['FI', 'CO', 'SD', 'MM', 'PP', 'QM', 'PM', 'PS', 'HCM', 'BASIS', 'ABAP', 'BW・SAC'];
+const areas = [
+  "FI", "CO", "SD", "MM", "PP", "QM",
+  "PM", "PS", "HCM", "BASIS", "ABAP", "BW・SAC",
+];
+
 const works = [
-  'S/4HANA 導入プロジェクトにおける業務設計・移行検証支援',
-  'ECC → S/4HANA アップグレードにおける仕様変更対応',
-  '保守運用におけるインシデント対応・改修支援',
+  "S/4HANA 導入プロジェクトにおける業務設計・移行検証支援",
+  "ECC → S/4HANA アップグレードにおける仕様変更対応",
+  "保守運用におけるインシデント対応・改修支援",
 ];
-const company: Array<[string, string]> = [
-  ['社名', 'A4Uコンサルティング株式会社（設立準備中）'],
-  ['所在地', '東京都小金井市'],
-  ['事業内容', 'SAPコンサルティング（導入・アップグレード・保守運用支援）'],
-  ['連絡先', 'xiaomu4u@muse.ai'],
+
+const company = [
+  ["社名", "A4Uコンサルティング株式会社（設立準備中）"],
+  ["所在地", "東京都小金井市"],
+  ["事業内容", "SAPコンサルティング（導入・アップグレード・保守運用支援）"],
+  ["連絡先", "xiaomu4u@muse.ai"],
 ];
+
+const pad = (n: number) => String(n).padStart(2, "0");
 ---
 
-<Layout metadata={metadata}>
+<BaseLayout headerTone="dark" headerSurface="#0F2B46">
   <!-- Hero -->
-  <Hero
-    tagline='<span style="color:#5fc4b1">SAP CONSULTING × DIGITAL INTELLIGENCE</span>'
-    actions={[
-      {
-        variant: 'primary',
-        text: 'お問い合わせ',
-        href: 'mailto:xiaomu4u@muse.ai',
-        style: 'background:#2E9E8B;border-color:#2E9E8B;color:#fff',
-      },
-      { text: 'サービスを見る', href: '#services', style: 'color:#fff;border-color:rgba(255,255,255,.55)' },
-    ]}
-  >
-    <Fragment slot="title">
-      <span class="text-white">テクノロジーで加速し、<br />プロの知見で成果をつなぐ</span>
-    </Fragment>
-    <Fragment slot="subtitle">
-      <span class="text-slate-200">SAP S/4HANA の導入・アップグレード・保守運用を支援する<br class="hidden md:inline" />コンサルティング会社です。</span>
-    </Fragment>
-    <Fragment slot="bg">
-      <div class="absolute inset-0" style="background:linear-gradient(135deg,#0F2B46 0%,#14618F 100%)"></div>
-    </Fragment>
-  </Hero>
-
-  <!-- サービス -->
-  <Features
-    id="services"
-    tagline="Services"
-    title="サービス"
-    columns={2}
-    items={[
-      {
-        title: 'S/4HANA 導入支援',
-        description: '要件定義・業務設計・移行検証',
-        icon: 'tabler:rocket',
-      },
-      {
-        title: 'ECC → S/4HANA アップグレード支援',
-        description: '仕様変更・影響調査・テスト支援',
-        icon: 'tabler:arrow-up-circle',
-      },
-      {
-        title: '保守・運用支援',
-        description: 'インシデント対応・改修・月次/年次決算支援',
-        icon: 'tabler:tool',
-      },
-      {
-        title: '移行・データ検証支援',
-        description: '移行結果の検証・残高照合',
-        icon: 'tabler:database-search',
-      },
-    ]}
-  >
-    <Fragment slot="bg">
-      <div class="absolute inset-0 bg-white"></div>
-    </Fragment>
-  </Features>
-
-  <!-- 対応領域 -->
-  <section id="areas" class="relative not-prose scroll-mt-[72px]">
-    <div class="relative mx-auto max-w-5xl px-4 md:px-6 py-12 md:py-16 lg:py-20 intersect-once intersect-quarter intersect-no-queue motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade">
-      <div class="mb-8 md:mb-12 text-center">
-        <p class="text-base text-secondary font-bold tracking-wide uppercase">Areas</p>
-        <h2 class="font-bold leading-tighter tracking-tighter font-heading text-heading text-3xl md:text-4xl">対応領域</h2>
+  <section class="on-ink hero" data-tone="dark" aria-labelledby="hero-title">
+    <div class="hero-grid" aria-hidden="true"></div>
+    <div class="shell hero-inner">
+      <p class="meta hero-eyebrow rise" style="--i:0">
+        <span class="hero-eyebrow-mark" aria-hidden="true"></span>
+        SAP CONSULTING × DIGITAL INTELLIGENCE
+      </p>
+      <h1 id="hero-title" class="display hero-title">
+        <span class="mask-line" style="--i:1"><span>テクノロジーで加速し、</span></span>
+        <span class="mask-line" style="--i:2"><span>プロの知見で成果をつなぐ</span></span>
+      </h1>
+      <p class="hero-sub rise" style="--i:3">
+        SAP S/4HANA の導入・アップグレード・保守運用を支援するコンサルティング会社です。
+      </p>
+      <div class="hero-actions rise" style="--i:4">
+        <Button href={withBase("/#services")} label="サービスを見る" />
+        <Button href="mailto:xiaomu4u@muse.ai" label="お問い合わせ" variant="ghost" />
       </div>
-      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4">
+      <ul class="hero-facts rise" style="--i:5">
+        <li><span class="meta">01</span>S/4HANA 導入</li>
+        <li><span class="meta">02</span>アップグレード</li>
+        <li><span class="meta">03</span>保守・運用</li>
+      </ul>
+    </div>
+    <div class="hero-strip" data-marquee aria-hidden="true">
+      <div class="hero-strip-track" data-marquee-track>
         {
-          modules.map((m) => (
-            <div class="rounded-lg border border-slate-200 bg-white px-4 py-5 text-center font-bold text-primary shadow-sm">
-              {m}
-            </div>
+          [0, 1].map(() => (
+            <span class="hero-strip-set">
+              {areas.map((area) => (
+                <span class="hero-strip-item">
+                  {area}
+                  <span class="hero-strip-sep">/</span>
+                </span>
+              ))}
+            </span>
           ))
         }
       </div>
     </div>
   </section>
 
-  <!-- 実績 -->
-  <section id="works" class="relative not-prose scroll-mt-[72px] bg-white">
-    <div class="relative mx-auto max-w-5xl px-4 md:px-6 py-12 md:py-16 lg:py-20 intersect-once intersect-quarter intersect-no-queue motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade">
-      <div class="mb-8 md:mb-12 text-center">
-        <p class="text-base text-secondary font-bold tracking-wide uppercase">Works</p>
-        <h2 class="font-bold leading-tighter tracking-tighter font-heading text-heading text-3xl md:text-4xl">実績</h2>
+  <!-- サービス -->
+  <section id="services" class="section" aria-labelledby="services-title">
+    <div class="shell">
+      <div class="section-head reveal">
+        <p class="meta section-index"><span>01</span>Services</p>
+        <p class="meta section-note">S/4HANA · ECC</p>
       </div>
-      <ul class="mx-auto max-w-3xl divide-y divide-slate-200 border-y border-slate-200">
+      <h2 id="services-title" class="display display-lg section-title reveal">サービス</h2>
+      <div class="service-list">
         {
-          works.map((w) => (
-            <li class="flex items-start gap-3 py-5">
-              <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-accent" aria-hidden="true" />
-              <span class="text-lg text-default">{w}</span>
+          services.map((service, i) => (
+            <article class="service-row reveal" style={`--i:${i}`}>
+              <span class="meta service-num">{pad(i + 1)}</span>
+              <div>
+                <h3 class="display display-md service-name">{service.title}</h3>
+                <p class="service-summary">{service.summary}</p>
+              </div>
+              <ul class="chips">
+                {service.items.map((item) => <li>{item}</li>)}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 対応領域 -->
+  <section id="areas" class="section on-ink areas" data-tone="dark" aria-labelledby="areas-title">
+    <div class="shell">
+      <div class="section-head reveal">
+        <p class="meta section-index"><span>02</span>Modules</p>
+        <p class="meta section-note">12 Modules</p>
+      </div>
+      <h2 id="areas-title" class="display display-lg section-title reveal">対応領域</h2>
+      <p class="areas-lead reveal">SAP の各モジュールに対応します。</p>
+      <ul class="area-grid">
+        {
+          areas.map((area, i) => (
+            <li class="area-cell reveal" style={`--i:${i % 4}`}>
+              <span class="meta area-num">{pad(i + 1)}</span>
+              <span class="area-code">{area}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- 実績 -->
+  <section id="works" class="section" aria-labelledby="works-title">
+    <div class="shell">
+      <div class="section-head reveal">
+        <p class="meta section-index"><span>03</span>Track Record</p>
+        <p class="meta section-note">S/4HANA · ECC</p>
+      </div>
+      <h2 id="works-title" class="display display-lg section-title reveal">実績</h2>
+      <ul class="work-list">
+        {
+          works.map((work, i) => (
+            <li class="work-row reveal" style={`--i:${i}`}>
+              <span class="meta">{pad(i + 1)}</span>
+              <p>{work}</p>
             </li>
           ))
         }
@@ -122,54 +162,414 @@ const company: Array<[string, string]> = [
   </section>
 
   <!-- 会社概要 -->
-  <section id="company" class="relative not-prose scroll-mt-[72px]">
-    <div class="relative mx-auto max-w-5xl px-4 md:px-6 py-12 md:py-16 lg:py-20 intersect-once intersect-quarter intersect-no-queue motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade">
-      <div class="mb-8 md:mb-12 text-center">
-        <p class="text-base text-secondary font-bold tracking-wide uppercase">Company</p>
-        <h2 class="font-bold leading-tighter tracking-tighter font-heading text-heading text-3xl md:text-4xl">会社概要</h2>
+  <section id="company" class="section company" aria-labelledby="company-title">
+    <div class="shell">
+      <div class="section-head reveal">
+        <p class="meta section-index"><span>04</span>Company</p>
+        <p class="meta section-note">Koganei, Tokyo</p>
       </div>
-      <div class="mx-auto max-w-3xl overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm">
-        <table class="w-full text-left">
-          <tbody class="divide-y divide-slate-200">
-            {
-              company.map(([k, v]) => (
-                <tr>
-                  <th class="w-32 md:w-40 bg-[#F4F7FA] px-4 md:px-6 py-4 font-bold text-primary align-top">{k}</th>
-                  <td class="px-4 md:px-6 py-4 text-default">
-                    {k === '連絡先' ? (
-                      <a class="text-secondary underline" href="mailto:xiaomu4u@muse.ai">
-                        {v}
-                      </a>
-                    ) : (
-                      v
-                    )}
-                  </td>
-                </tr>
-              ))
-            }
-          </tbody>
-        </table>
-      </div>
+      <h2 id="company-title" class="display display-lg section-title reveal">会社概要</h2>
+      <dl class="company-table reveal">
+        {
+          company.map(([term, desc], i) => (
+            <div class="company-row">
+              <dt>
+                <span class="meta company-num" aria-hidden="true">
+                  {pad(i + 1)}
+                </span>
+                {term}
+              </dt>
+              <dd>
+                {desc === "xiaomu4u@muse.ai" ? (
+                  <a class="link" href="mailto:xiaomu4u@muse.ai">{desc}</a>
+                ) : (
+                  desc
+                )}
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
     </div>
   </section>
 
   <!-- お問い合わせ -->
-  <CallToAction
-    id="contact"
-    layout="banner"
-    title="お問い合わせ"
-    subtitle="SAP S/4HANA の導入・アップグレード・保守運用に関するご相談は、メールにてご連絡ください。"
-    actions={[
-      {
-        variant: 'primary',
-        text: 'xiaomu4u@muse.ai へメールする',
-        href: 'mailto:xiaomu4u@muse.ai',
-        icon: 'tabler:mail',
-      },
-    ]}
-  >
-    <Fragment slot="bg">
-      <div class="absolute inset-0 bg-white"></div>
-    </Fragment>
-  </CallToAction>
-</Layout>
+  <section id="contact" class="section on-ink contact" data-tone="dark" aria-labelledby="contact-title">
+    <div class="shell">
+      <div class="section-head reveal">
+        <p class="meta section-index"><span>05</span>Contact</p>
+        <p class="meta section-note">Email</p>
+      </div>
+      <h2 id="contact-title" class="display display-lg section-title reveal">お問い合わせ</h2>
+      <p class="contact-lead reveal">
+        SAP S/4HANA の導入・アップグレード・保守運用に関するご相談は、メールにてご連絡ください。
+      </p>
+      <p class="contact-mail reveal">
+        <a class="display display-md link-under" href="mailto:xiaomu4u@muse.ai">xiaomu4u@muse.ai</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* ---------- Section headers: mono index + hairline ---------- */
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .section-index {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.9rem;
+    color: var(--ink-2);
+  }
+  .section-index span {
+    color: var(--signal);
+  }
+  .section-note {
+    text-align: right;
+  }
+  @media (max-width: 40rem) {
+    .section-note {
+      display: none;
+    }
+  }
+  .section-title {
+    margin-top: clamp(1.5rem, 3vw, 2.5rem);
+    line-height: 1.15;
+  }
+
+  /* ---------- Hero ---------- */
+
+  .hero {
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(60rem 32rem at 85% -10%, rgb(20 97 143 / 0.55), transparent 60%),
+      radial-gradient(40rem 24rem at 0% 110%, rgb(46 158 139 / 0.22), transparent 60%),
+      #0f2b46;
+  }
+  /* Blueprint hairlines, fading toward the bottom. */
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(rgb(244 247 250 / 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(244 247 250 / 0.05) 1px, transparent 1px);
+    background-size: 4.5rem 4.5rem;
+    mask-image: linear-gradient(to bottom, black 0%, transparent 82%);
+    -webkit-mask-image: linear-gradient(to bottom, black 0%, transparent 82%);
+    pointer-events: none;
+  }
+  .hero-inner {
+    position: relative;
+    padding-top: calc(var(--header-h) + clamp(3.5rem, 8vw, 7rem));
+    padding-bottom: clamp(3rem, 6vw, 5rem);
+  }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    color: var(--signal);
+    letter-spacing: 0.22em;
+  }
+  .hero-eyebrow-mark {
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-top: 0.32em;
+    background: var(--signal);
+    flex: none;
+  }
+  @media (max-width: 40rem) {
+    .hero-eyebrow {
+      letter-spacing: 0.12em;
+      font-size: 0.72rem;
+    }
+  }
+  .hero-title {
+    margin-top: 1.75rem;
+    font-size: clamp(2.1rem, 1rem + 4.6vw, 5.2rem);
+    line-height: 1.18;
+    letter-spacing: 0.01em;
+    max-width: 18em;
+  }
+  @media (max-width: 48rem) {
+    .hero-title {
+      font-size: clamp(1.55rem, 7vw, 2.4rem);
+    }
+  }
+  .hero-sub {
+    margin-top: 1.75rem;
+    max-width: 36em;
+    color: var(--ink-2);
+    font-size: 1.125rem;
+  }
+  .hero-actions {
+    margin-top: 2.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .hero-facts {
+    margin-top: clamp(3rem, 6vw, 5rem);
+    display: grid;
+    gap: 1rem;
+    border-top: 1px solid var(--line);
+    padding-top: 1.5rem;
+    list-style: none;
+  }
+  @media (min-width: 48rem) {
+    .hero-facts {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .hero-facts li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.9rem;
+    font-weight: 600;
+  }
+  .hero-facts .meta {
+    color: var(--signal);
+  }
+
+  /* Module codes drifting in mono along the hero's bottom hairline. */
+  .hero-strip {
+    position: relative;
+    overflow: hidden;
+    border-top: 1px solid var(--line);
+    padding-block: 0.9rem;
+    mask-image: linear-gradient(90deg, transparent, black 6%, black 94%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, black 6%, black 94%, transparent);
+  }
+  .hero-strip-track {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+  }
+  .hero-strip-set {
+    display: inline-flex;
+  }
+  .hero-strip-item {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 1.6rem;
+    padding-right: 1.6rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.18em;
+    color: var(--mute);
+    white-space: nowrap;
+  }
+  .hero-strip-sep {
+    color: var(--signal);
+  }
+
+  /* ---------- Services ---------- */
+
+  .service-list {
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+    border-top: 1px solid var(--line);
+  }
+  .service-row {
+    display: grid;
+    gap: 1rem 2.5rem;
+    padding: clamp(1.75rem, 3.5vw, 2.75rem) 1rem;
+    margin-inline: -1rem;
+    border-bottom: 1px solid var(--line);
+    transition: background-color 0.45s var(--ease-out-expo);
+  }
+  .service-row:hover {
+    background: var(--paper-2);
+  }
+  @media (min-width: 64rem) {
+    .service-row {
+      grid-template-columns: 4rem 1fr auto;
+      align-items: start;
+    }
+  }
+  .service-num {
+    color: var(--brand-2);
+    padding-top: 0.6rem;
+    transition: color 0.3s;
+  }
+  .service-row:hover .service-num {
+    color: var(--signal);
+  }
+  .service-name {
+    line-height: 1.25;
+    letter-spacing: 0.01em;
+  }
+  .service-summary {
+    margin-top: 0.6rem;
+    color: var(--mute);
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    list-style: none;
+    max-width: 22rem;
+  }
+  @media (min-width: 64rem) {
+    .chips {
+      justify-content: flex-end;
+      padding-top: 0.5rem;
+    }
+  }
+  .chips li {
+    border: 1px solid var(--line-strong);
+    border-radius: 2px;
+    padding: 0.35rem 0.8rem;
+    font-size: 0.875rem;
+    color: var(--ink-2);
+    white-space: nowrap;
+    background: var(--paper);
+  }
+
+  /* ---------- Modules: data-index grid ---------- */
+
+  .areas {
+    background:
+      radial-gradient(50rem 26rem at 100% 0%, rgb(46 158 139 / 0.18), transparent 60%),
+      linear-gradient(160deg, #0f2b46, #14618f 140%);
+  }
+  .areas-lead {
+    margin-top: 1rem;
+    color: var(--ink-2);
+  }
+  .area-grid {
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    list-style: none;
+  }
+  @media (min-width: 48rem) {
+    .area-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  @media (min-width: 64rem) {
+    .area-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+  .area-cell {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.6rem, 3vw, 2.6rem);
+    background: rgb(15 43 70 / 0.72);
+    padding: clamp(1.1rem, 2.4vw, 1.6rem);
+    transition: background-color 0.45s var(--ease-out-expo);
+  }
+  .area-cell:hover {
+    background: rgb(46 158 139 / 0.16);
+  }
+  .area-num {
+    color: var(--signal);
+    font-size: 0.7rem;
+  }
+  .area-code {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.25rem, 1rem + 1vw, 1.8rem);
+    letter-spacing: 0.02em;
+    line-height: 1;
+  }
+
+  /* ---------- Track record ---------- */
+
+  .work-list {
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+    border-top: 1px solid var(--line);
+    list-style: none;
+  }
+  .work-row {
+    display: flex;
+    gap: 2.5rem;
+    align-items: baseline;
+    padding: clamp(1.5rem, 3vw, 2.25rem) 1rem;
+    margin-inline: -1rem;
+    border-bottom: 1px solid var(--line);
+    transition: background-color 0.45s var(--ease-out-expo);
+  }
+  .work-row:hover {
+    background: var(--paper-2);
+  }
+  .work-row .meta {
+    color: var(--brand-2);
+    flex: none;
+  }
+  .work-row p {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.15rem, 1rem + 1vw, 1.7rem);
+    line-height: 1.45;
+  }
+
+  /* ---------- Company ---------- */
+
+  .company {
+    background: var(--paper-2);
+  }
+  .company-table {
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+    border-top: 1px solid var(--line-strong);
+    max-width: 56rem;
+  }
+  .company-row {
+    display: grid;
+    gap: 0.35rem 2.5rem;
+    padding-block: 1.4rem;
+    border-bottom: 1px solid var(--line);
+  }
+  @media (min-width: 48rem) {
+    .company-row {
+      grid-template-columns: 12rem 1fr;
+    }
+  }
+  .company-row dt {
+    display: flex;
+    align-items: baseline;
+    gap: 0.9rem;
+    font-weight: 700;
+    color: var(--brand-2);
+  }
+  .company-num {
+    color: var(--signal);
+    font-size: 0.7rem;
+  }
+  .company-row dd {
+    color: var(--ink-2);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ---------- Contact ---------- */
+
+  .contact {
+    background:
+      radial-gradient(50rem 26rem at 0% 100%, rgb(46 158 139 / 0.16), transparent 60%),
+      #0f2b46;
+  }
+  .contact-lead {
+    margin-top: 1rem;
+    color: var(--ink-2);
+    max-width: 36em;
+  }
+  .contact-mail {
+    margin-top: clamp(2rem, 4vw, 3rem);
+  }
+  .contact-mail a {
+    letter-spacing: 0.01em;
+    line-height: 1.2;
+    word-break: break-all;
+  }
+</style>
